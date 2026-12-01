@@ -304,16 +304,6 @@ svg {
   font-size: 1.25rem;
 }
 
-.current-profile {
-  border-radius: 999px;
-  background: var(--brand-soft);
-  padding: 0.35rem 0.65rem;
-  color: var(--brand);
-  font-size: 0.72rem;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
 .profile-form {
   display: grid;
   gap: 1rem;

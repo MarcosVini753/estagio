@@ -74,6 +74,38 @@ Depois, abra:
 
 Mantenha o terminal de `make run` aberto. Para pará-lo, use `Ctrl+C`.
 
+### Compartilhar uma demonstração temporária pela internet
+
+Para uma apresentação curta com dados fictícios, você pode criar um túnel HTTPS
+com o [ngrok](https://ngrok.com/download/linux). Instale o agente conforme a
+documentação oficial e associe sua conta no próprio terminal, sem compartilhar
+o token de autenticação. Em seguida:
+
+1. Inicie o banco e a aplicação seguindo os passos locais acima.
+2. Em outro terminal, execute `ngrok http 8000` e copie o endereço HTTPS gerado.
+3. No `.env`, acrescente o domínio sem esquema a `DJANGO_ALLOWED_HOSTS` e a
+   origem completa `https://...` a `DJANGO_CSRF_TRUSTED_ORIGINS`. Por exemplo:
+
+   ```dotenv
+   DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0,seu-endereco.ngrok-free.app
+   DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8000,https://seu-endereco.ngrok-free.app
+   ```
+
+4. Reinicie `make run` para carregar as configurações e compartilhe o endereço
+   HTTPS com as pessoas autorizadas.
+5. Ao terminar, encerre o túnel com `Ctrl+C`.
+
+O endereço pode mudar entre execuções. Se mudar, atualize as duas configurações
+no `.env` e reinicie o servidor. O banco PostgreSQL é publicado somente em
+`127.0.0.1`; não crie túnel nem redirecionamento para a porta `5432`.
+
+Este procedimento é somente para demonstrações temporárias: a aplicação usa o
+servidor de desenvolvimento e contas fictícias compartilhadas. Não use dados
+reais, não reutilize senhas pessoais e não deixe o túnel aberto após a sessão.
+Quem entrar com a mesma conta verá e poderá alterar os mesmos dados dessa conta.
+Para acesso contínuo ou público, publique a aplicação em um ambiente de produção
+com HTTPS, servidor WSGI/ASGI, segredos próprios e banco protegido.
+
 ### Entrar no ambiente local
 
 Após `make seed`, use uma destas contas fictícias. Todas usam a senha

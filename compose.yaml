@@ -2,7 +2,8 @@ x-app-environment: &app-environment
   DJANGO_SETTINGS_MODULE: config.settings.local
   DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-docker-development-only}
   DJANGO_DEBUG: "true"
-  DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0
+  DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-localhost,127.0.0.1,0.0.0.0}
+  DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-http://localhost:8000}
   POSTGRES_DB: ${POSTGRES_DB:-biblioteca}
   POSTGRES_USER: ${POSTGRES_USER:-biblioteca}
   POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-biblioteca}
@@ -17,7 +18,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-biblioteca}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-biblioteca}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
