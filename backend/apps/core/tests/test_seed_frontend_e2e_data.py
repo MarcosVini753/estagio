@@ -43,9 +43,7 @@ class SeedFrontendE2EDataTest(TestCase):
             1,
         )
         self.assertEqual(
-            ComputerAllocation.objects.filter(
-                session__user_reference=reference
-            ).count(),
+            ComputerAllocation.objects.filter(session__user_reference=reference).count(),
             1,
         )
         self.assertEqual(
