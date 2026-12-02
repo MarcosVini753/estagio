@@ -85,7 +85,8 @@ class RoomMonitorWebTest(TestCase):
         )
         incompatible = self.client.get("/monitor/")
 
-        self.assertRedirects(incompatible, "/")
+        self.assertRedirects(incompatible, "/", fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/"), "/sala/computadores/")
 
     def test_dashboard_lists_active_sessions_and_operating_context(self):
         session = self.create_session()
@@ -109,7 +110,8 @@ class RoomMonitorWebTest(TestCase):
         self.assertNotContains(response, "Autorização simulada")
         self.assertNotContains(response, "Ambiente de demonstração")
         self.assertNotContains(response, "Use apenas dados fictícios")
-        self.assertNotContains(response, "Monitor da Sala")
+        self.assertContains(response, "Monitor da Sala")
+        self.assertContains(response, "Conta de teste ROOM_MONITOR")
         self.assertNotContains(response, "demo-room-monitor")
         self.assertNotContains(response, "Abrir gestão da biblioteca")
         self.assertContains(partial, 'id="staff-content"')
@@ -122,7 +124,8 @@ class RoomMonitorWebTest(TestCase):
 
         self.assertContains(response, "Abrir gestão da biblioteca")
         self.assertContains(response, 'href="/supervisor/"')
-        self.assertNotContains(response, "Supervisor da Biblioteca")
+        self.assertContains(response, "Supervisor da Biblioteca")
+        self.assertContains(response, "Conta de teste LIBRARY_SUPERVISOR")
         self.assertNotContains(response, "demo-library-supervisor")
 
     def test_changing_computer_state_exposes_session_and_reservation_impact(self):

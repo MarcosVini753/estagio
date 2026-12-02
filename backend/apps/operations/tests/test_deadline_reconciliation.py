@@ -202,9 +202,18 @@ class ReconcileScopeTest(TestCase):
             sequence=1,
             started_at=old_session.started_at,
         )
-        later_session = self.occupy(
+        later_session = create_use_session(
             user_reference="aluno-depois-do-periodo",
+            started_at=current - timedelta(minutes=20),
+            planned_ends_at=current - timedelta(minutes=8),
+            exit_deadline_at=current - timedelta(minutes=5),
+            entry_recorded_by_profile="ROOM_USER",
+        )
+        ComputerAllocation.objects.create(
+            session=later_session,
             computer=self.other_computer,
+            sequence=1,
+            started_at=later_session.started_at,
         )
 
         result = reconcile_deadlines(

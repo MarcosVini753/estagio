@@ -141,7 +141,8 @@ class RoomUserWebTest(TestCase):
         self.login_room_user()
         login_test_account(self.client, DemoProfile.ROOM_MONITOR)
         changed_profile = self.client.get("/sala/computadores/")
-        self.assertRedirects(changed_profile, "/")
+        self.assertRedirects(changed_profile, "/", fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/"), "/monitor/")
 
     def test_computers_render_today_tomorrow_search_and_htmx_partial(self):
         self.login_room_user()

@@ -16,7 +16,7 @@ class ComputerAPITest(APITestCase):
         response = self.client.get("/api/computers/")
 
         self.assertEqual(response.status_code, 403)
-        self.assertEqual(response.data["code"], "PERMISSION_DENIED")
+        self.assertEqual(response.data["code"], "NOT_AUTHENTICATED")
 
     def test_room_user_can_list_but_cannot_create_computer(self):
         Computer.objects.create(code="PC-01")
@@ -32,6 +32,7 @@ class ComputerAPITest(APITestCase):
         self.assertEqual(list_response.status_code, 200)
         self.assertEqual(len(list_response.data), 1)
         self.assertEqual(create_response.status_code, 403)
+        self.assertEqual(create_response.data["code"], "PERMISSION_DENIED")
 
     def test_supervisor_can_create_computer(self):
         self.login_profile("LIBRARY_SUPERVISOR")

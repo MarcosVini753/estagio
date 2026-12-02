@@ -14,11 +14,14 @@ class HealthAPITest(APITestCase):
 
         self.assertEqual(response.status_code, 404)
 
-    def test_home_exposes_profile_selection_without_demo_warning(self):
+    def test_home_exposes_login_without_profile_selection(self):
         response = self.client.get("/")
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Escolha seu perfil")
-        self.assertContains(response, 'value="ROOM_USER"')
-        self.assertContains(response, 'value="ROOM_MONITOR"')
+        self.assertContains(response, "CPF ou matrícula")
+        self.assertContains(response, 'name="username"')
+        self.assertContains(response, 'name="password"')
+        self.assertNotContains(response, "Escolha seu perfil")
+        self.assertNotContains(response, 'value="ROOM_USER"')
+        self.assertNotContains(response, 'value="ROOM_MONITOR"')
         self.assertNotContains(response, "Autorização simulada")

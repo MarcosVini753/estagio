@@ -10,10 +10,10 @@ const demoAccounts = {
 };
 
 async function logoutIfNeeded(page) {
-  const logoutButton = page.locator('form[action="/sair/"] button[type="submit"]').first();
-  if (await logoutButton.count()) {
-    await logoutButton.click();
-    await page.waitForURL(baseURL);
+  const logoutButtons = page.locator('form[action="/sair/"] button[type="submit"]');
+  if (await logoutButtons.count()) {
+    await logoutButtons.filter({ visible: true }).first().click();
+    await page.waitForURL(new URL("/", baseURL).href);
   }
 }
 

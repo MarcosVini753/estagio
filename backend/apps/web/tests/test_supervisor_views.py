@@ -58,16 +58,18 @@ class LibrarySupervisorWebTest(TestCase):
 
         login_test_account(self.client, DemoProfile.ROOM_MONITOR)
         monitor = self.client.get("/supervisor/")
-        self.assertRedirects(monitor, "/")
+        self.assertRedirects(monitor, "/", fetch_redirect_response=False)
+        self.assertRedirects(self.client.get("/"), "/monitor/")
 
-    def test_dashboard_hides_demo_identity_and_links_to_operational_panel(self):
+    def test_dashboard_shows_account_identity_and_links_to_operational_panel(self):
         self.select_supervisor()
 
         response = self.client.get("/supervisor/")
 
         self.assertContains(response, "Abrir painel operacional")
         self.assertContains(response, 'href="/monitor/"')
-        self.assertNotContains(response, "Supervisor da Biblioteca")
+        self.assertContains(response, "Supervisor da Biblioteca")
+        self.assertContains(response, "Conta de teste LIBRARY_SUPERVISOR")
         self.assertNotContains(response, "demo-library-supervisor")
 
     def test_supervisor_can_create_and_edit_computer_inventory(self):
